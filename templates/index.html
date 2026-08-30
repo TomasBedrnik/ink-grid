@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ink Grid</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="data:,">
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+  <header class="bg-slate-900 text-white">
+    <div class="max-w-6xl mx-auto px-6 py-5 flex items-baseline gap-3">
+      <h1 class="text-2xl font-semibold tracking-tight">Ink Grid</h1>
+      <p class="text-slate-400 text-sm">Printable dot, line &amp; grid paper — as a PDF</p>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-8">
+    <form id="options-form" class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-6 h-fit">
+      <fieldset>
+        <legend class="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-3">Pattern</legend>
+        <div class="grid grid-cols-3 gap-2">
+          <label class="pattern-option">
+            <input type="radio" name="pattern" value="dots" class="peer sr-only" checked>
+            <span class="pattern-btn">Dots</span>
+          </label>
+          <label class="pattern-option">
+            <input type="radio" name="pattern" value="lines" class="peer sr-only">
+            <span class="pattern-btn">Lines</span>
+          </label>
+          <label class="pattern-option">
+            <input type="radio" name="pattern" value="grid" class="peer sr-only">
+            <span class="pattern-btn">Squares</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="grid grid-cols-2 gap-4">
+        <div>
+          <label for="paper" class="block text-sm font-medium text-slate-600 mb-1">Paper size</label>
+          <select id="paper" name="paper" class="field">
+            {% for size in paper_sizes %}
+            <option value="{{ size }}" {% if size == 'A4' %}selected{% endif %}>{{ size }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="orientation" class="block text-sm font-medium text-slate-600 mb-1">Orientation</label>
+          <select id="orientation" name="orientation" class="field">
+            <option value="portrait" selected>Portrait</option>
+            <option value="landscape">Landscape</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset class="space-y-4">
+        <div>
+          <label for="color" class="block text-sm font-medium text-slate-600 mb-1">Color</label>
+          <div class="flex items-center gap-3">
+            <input type="color" id="color" name="color" value="#8899aa" class="h-10 w-14 rounded border border-slate-300 cursor-pointer">
+            <span id="color-value" class="text-sm text-slate-500 font-mono">#8899aa</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-sm font-medium text-slate-600 mb-1">
+            <label for="spacing">Spacing</label>
+            <span><span id="spacing-value">5</span> mm</span>
+          </div>
+          <input type="range" id="spacing" name="spacing" min="1" max="50" step="0.5" value="5" class="w-full accent-slate-700">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-sm font-medium text-slate-600 mb-1">
+            <label for="lineWidth">Line / dot width</label>
+            <span><span id="lineWidth-value">0.3</span> mm</span>
+          </div>
+          <input type="range" id="lineWidth" name="lineWidth" min="0.1" max="3" step="0.1" value="0.3" class="w-full accent-slate-700">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-sm font-medium text-slate-600 mb-1">
+            <label for="margin">Margin</label>
+            <span><span id="margin-value">10</span> mm</span>
+          </div>
+          <input type="range" id="margin" name="margin" min="0" max="40" step="1" value="10" class="w-full accent-slate-700">
+        </div>
+      </fieldset>
+
+      <button type="submit" id="generate-btn" class="w-full bg-slate-900 hover:bg-slate-700 text-white font-medium rounded-lg py-3 transition-colors">
+        Generate PDF
+      </button>
+      <p id="error-message" class="text-sm text-red-600 hidden"></p>
+    </form>
+
+    <section class="flex flex-col items-center">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 inline-block">
+        <canvas id="preview" class="block"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <style type="text/tailwindcss">
+    .field {
+      @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400;
+    }
+    .pattern-btn {
+      @apply block text-center rounded-lg border border-slate-300 py-2 text-sm font-medium text-slate-600 cursor-pointer transition-colors;
+    }
+    .peer:checked + .pattern-btn {
+      @apply bg-slate-900 text-white border-slate-900;
+    }
+  </style>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
